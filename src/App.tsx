@@ -7,7 +7,7 @@ import { TrendChart } from './components/TrendChart.tsx'
 import { CITIES } from './lib/cities.ts'
 import { formatDayTime } from './lib/format.ts'
 import { METRIC_KEYS, METRICS, type Metric, type Readings } from './lib/readings.ts'
-
+import { loadCities, saveCities } from './lib/savedCities.ts'
 const RANGES = [
   { hours: 24, label: '24 hours' },
   { hours: 168, label: '7 days' },
@@ -33,7 +33,7 @@ export function App() {
   return (
     <div className="page">
       <header className="top">
-        <h1>AirWatch India</h1>
+        <h1>AirWatch India by Nikhil</h1>
         <ThemeToggle />
       </header>
       <main>
@@ -56,7 +56,9 @@ function Dashboard({ readings }: { readings: Readings }) {
   const [metric, setMetric] = useState<Metric>('aqi')
   const [hours, setHours] = useState(168)
   // Three fixed slots, so a city keeps its colour while others come and go.
-  const [slots, setSlots] = useState<(string | null)[]>(['delhi', 'mumbai', 'bengaluru'])
+  const [slots, setSlots] = useState(loadCities)
+
+  useEffect(() => saveCities(slots), [slots])
 
   const visible = useMemo(() => {
     const cut = (values: (number | null)[]) => values.slice(-hours)
