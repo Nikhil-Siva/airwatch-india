@@ -45,3 +45,7 @@ To add a city, add one entry to `src/lib/cities.ts`.
 ## About the data
 
 Readings are model estimates from [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), based on the CAMS ensemble by the Copernicus Atmosphere Monitoring Service. They are not measurements from monitoring stations. Categories follow the US AQI scale, which differs from India's National AQI. The free API is for non-commercial use.
+
+## Author
+
+Maintained by [Nikhil](https://github.com/Nikhil-Siva).
